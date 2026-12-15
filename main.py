@@ -1,21 +1,23 @@
-"""The fridge at 3am: dry, needy, and keeping receipts on the spinach."""
+"""Fridge, 3 AM: cake, if this is about courage."""
 
-import os
+from pathlib import Path
 
-ENTRY = "You opened me, stared, took nothing, and left. I'm a fridge, not a TV — also, the spinach wants out."
+LINE = ("hi. it's me. you opened me twice, took nothing, and sighed. "
+        "the cake from sunday is still here if this is about courage.")
+assert 0 < len(LINE) <= 160, len(LINE)
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) + 1 <= 160
-    out_dir = "/output"
+def emit() -> Path:
+    folder = Path("/output")
     try:
-        os.makedirs(out_dir, exist_ok=True)
+        folder.mkdir(parents=True, exist_ok=True)
     except OSError:
-        out_dir = "output"
-        os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+        folder = Path("output")
+        folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    print(f"{len(LINE)} chars ->", emit())
