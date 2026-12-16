@@ -1,24 +1,27 @@
-"""The fridge texts at 3 AM: the leftovers have organised."""
+"""Fridge, 3 AM: fourth visit, cake believes, zero commitment."""
 
-import os
+from pathlib import Path
 
-ENTRY = (
-    "3:04 AM. The leftovers and I have started a support group. "
-    "We meet here nightly. You keep not showing up — you just stare, "
-    "then close the door."
-)
+PARTS = [
+    "3:07 am. fourth visit, still nothing taken.",
+    "the cake believes in you; the leftovers have formed a support group.",
+    "commit, or close me gently.",
+]
+LINE = " ".join(PARTS)
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
+def emit() -> Path:
+    assert 1 <= len(LINE) <= 160, len(LINE)
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(ENTRY)
+        folder = Path("/output")
+        folder.mkdir(parents=True, exist_ok=True)
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(ENTRY)
+        folder = Path("output")
+        folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    print(len(LINE), "chars ->", emit())
