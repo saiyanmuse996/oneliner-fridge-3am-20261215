@@ -1,17 +1,24 @@
-"""Fridge, 3 AM: four visits, zero commitment."""
+"""The fridge texts at 3 AM: the leftovers have organised."""
 
 import os
 
-LINE = ("3:07 am. fourth visit, still nothing taken. the cake believes in you; "
-        "the leftovers have formed a support group. commit or close me gently.")
+ENTRY = (
+    "3:04 AM. The leftovers and I have started a support group. "
+    "We meet here nightly. You keep not showing up — you just stare, "
+    "then close the door."
+)
 
-def main():
-    assert 0 < len(LINE) <= 160, len(LINE)
-    folder = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(len(LINE), LINE)
+
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 160, len(ENTRY)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(ENTRY)
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as handle:
+            handle.write(ENTRY)
+
 
 if __name__ == "__main__":
     main()

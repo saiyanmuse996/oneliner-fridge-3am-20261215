@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/saiyanmuse996/oneliner-fridge-3am-20261215/rank.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 [![reward](https://make.fun/badge/u-jackxyz72-the-fridge-texts-at-3am-9738c6be/saiyanmuse996/oneliner-fridge-3am-20261215/reward.svg)](https://make.fun/bounty/u-jackxyz72-the-fridge-texts-at-3am-9738c6be?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-fridge-texts-at-3am-9738c6be)
 
-The one line a fridge would text its owner at 3am. The program writes it to `/output/entry.txt`.
+The one line a fridge texts its owner at 3 AM: the leftovers have started a support group. The program writes it to `/output/entry.txt`.
 
 ## Run it
 
